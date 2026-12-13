@@ -22,7 +22,8 @@ Everything named `changeme` is placeholder scaffolding: rename it into the first
 
 - English everywhere. Conventional commits. Transparent naming — call things what they are.
 - Config via the typed struct in `main.go` only; no `os.Getenv` outside it.
-- Events are past-tense facts published inside the business transaction (commit-gated by the kernel); projectors only write read-models; reactive logic that triggers commands is a policy.
+- Events are optional: a feature has them when something consumes them (a projector, a policy, another service, a UI that refreshes on them). `changeme` publishes because the terminal UI subscribes. A feature nobody listens to records no events, has no event producer port, and its commands end at `Save`; add them with the first consumer.
+- When a feature has events: they are past-tense facts published inside the business transaction (commit-gated by the kernel); projectors only write read-models; reactive logic that triggers commands is a policy.
 - Queries read through Reader ports and read-models (add them per the kernel's application-layer guide when read scenarios appear) — never through repositories.
 
 ## Workflow

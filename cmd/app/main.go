@@ -31,6 +31,7 @@ func main() {
 	// 1. observe first
 	logger := observability.NewLogger("tinycore") // rename with the project
 	slog.SetDefault(logger)
+	grpckit.SetGRPCLogger(logger) // grpc-go's own log, before the first server or connection
 
 	// 2. config: loaded once, passed down as values
 	cfg := config.MustLoad[AppConfig]()
