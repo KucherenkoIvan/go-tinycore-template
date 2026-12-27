@@ -53,6 +53,11 @@ func (m *ChangeMe) Update(name string) error {
 	return nil
 }
 
+// Delete emits the deletion fact; an invariant that forbids it goes here.
+func (m *ChangeMe) Delete() {
+	m.PushEvent(NewChangeMeDeletedEvent(ChangeMeDeletedData{ID: m.state.id}))
+}
+
 // ChangeMeSnapshot is the persistence view — explicit mapping, no reflection.
 type ChangeMeSnapshot struct {
 	ID        ChangeMeID

@@ -80,7 +80,7 @@ func (c *UpdateCommand) Execute(ctx context.Context, id domain.ChangeMeID, name 
 	})
 }
 
-// DeleteCommand: verify existence, delete, publish the deletion fact.
+// DeleteCommand: same transaction shape, and the row goes instead of being saved.
 type DeleteCommand struct {
 	txManager ddd.TxManager
 	repo      ports.ChangeMeRepository
@@ -100,9 +100,10 @@ func (c *DeleteCommand) Execute(ctx context.Context, id domain.ChangeMeID) error
 		if aggregate == nil {
 			return &domain.ChangeMeNotFoundError{}
 		}
+		aggregate.Delete()
 		if err := c.repo.Delete(ctx, tx, id); err != nil {
 			return err
 		}
-		return c.events.Publish(ctx, tx, domain.NewChangeMeDeletedEvent(domain.ChangeMeDeletedData{ID: id}))
+		return c.events.Publish(ctx, tx, aggregate.PopEvents()...)
 	})
 }
